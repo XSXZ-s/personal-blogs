@@ -5,7 +5,6 @@ import {
   shellEl,
   $,
   esc,
-  encodePath,
   noteUrl,
   stripExt,
   formatDate,
@@ -171,7 +170,28 @@ export function renderMarkdown(raw, path, title) {
   wrap.querySelectorAll('img').forEach((img) => {
     const src = img.getAttribute('src') || '';
     if (/^(https?:|data:|blob:|\/)/i.test(src)) return;
-    img.setAttribute('src', 'notes/' + encodePath((dir ? dir + '/' : '') + src));
+
+    /* marked 已经对 src 做过一次 encodeURI，这里先还原，再统一按段编码，
+       否则 %E7 会被再编码成 %25E7，图片就会 404 */
+    let rel = src;
+    try {
+      rel = decodeURI(src);
+    } catch {
+      /* 非法转义则按原样处理 */
+    }
+
+    const segs = (dir ? dir.split('/') : []).concat(rel.split('/'));
+    const out = [];
+    segs.forEach((seg) => {
+      if (!seg || seg === '.') return;
+      if (seg === '..') {
+        out.pop();
+        return;
+      }
+      out.push(seg);
+    });
+
+    img.setAttribute('src', noteUrl(out.join('/')));
     img.setAttribute('loading', 'lazy');
   });
 

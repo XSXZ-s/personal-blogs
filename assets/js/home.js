@@ -13,11 +13,24 @@ export function renderHome() {
     .slice(0, 6);
 
   const social = (p.links || [])
-    .map(
-      (l) =>
+    .map((l) => {
+      const isMail = /^mailto:/i.test(l.url || '');
+      const addr = isMail ? l.url.replace(/^mailto:/i, '').split('?')[0] : '';
+
+      if (isMail) {
+        return (
+          '<button class="pc-link pc-mail" type="button" data-email="' + esc(addr) + '">' +
+          (ICONS[l.icon] || '') + '<span>' + esc(l.label) + '</span>' +
+          '<span class="pc-mail-tip">复制邮箱：' + esc(addr) + '</span>' +
+          '</button>'
+        );
+      }
+
+      return (
         '<a class="pc-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
         (ICONS[l.icon] || '') + '<span>' + esc(l.label) + '</span></a>'
-    )
+      );
+    })
     .join('');
 
   const recentHtml = recent
@@ -49,11 +62,11 @@ export function renderHome() {
     '<ul class="hero-list">' +
     '<li>' +
     '<div class="hl-head"><span class="hl-idx">01</span><span class="hl-dot">·</span><span class="hl-title">项目</span></div>' +
-    '<p class="hl-desc">将会放一些自己动手做过的项目，从最初的想法、功能设计，到开发过程中的尝试与调整。也会整理项目介绍、使用方式和源码链接，记录那些从想法变成实际作品的过程。</p>' +
+    '<p class="hl-desc">放一些自己动手做过的项目，从最初的想法、功能设计，到开发过程中的尝试与调整。也会整理项目介绍、使用方式和源码链接，记录那些从想法变成实际作品的过程。</p>' +
     '</li>' +
     '<li>' +
     '<div class="hl-head"><span class="hl-idx">02</span><span class="hl-dot">·</span><span class="hl-title">题解</span></div>' +
-    '<p class="hl-desc">主要记录平时算法训练和比赛中遇到的题目，整理解题思路、关键转化和一些容易忽略的细节。希望以后再遇到类似的问题时，能从这里找到一点灵感。</p>' +
+    '<p class="hl-desc">记录平时算法训练和比赛中遇到的题目，整理解题思路、关键转化和一些容易忽略的细节。希望以后再遇到类似的问题时，能从这里找到一点灵感。</p>' +
     '</li>' +
     '<li>' +
     '<div class="hl-head"><span class="hl-idx">03</span><span class="hl-dot">·</span><span class="hl-title">技术笔记</span></div>' +

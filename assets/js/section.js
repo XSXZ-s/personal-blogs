@@ -31,7 +31,6 @@ export async function renderSection(key) {
     '<section class="page-head">' +
     '<span class="eyebrow">' + esc(key.toUpperCase()) + '</span>' +
     '<h1>' + esc(label) + '</h1>' +
-    '<p>' + (sec ? sec.count + ' 篇文档，左侧为目录结构，可用顶部搜索快速定位。' : '暂无内容') + '</p>' +
     '</section>';
 
   document.title = label + ' · ' + siteName;
@@ -58,7 +57,7 @@ export async function renderSection(key) {
     const raw = await res.text();
     view.innerHTML =
       head +
-      '<div class="read-panel"><article class="article-body md">' +
+      '<div class="read-panel is-plain"><article class="article-body md">' +
       renderMarkdown(raw, sec.readme, label) +
       '</article></div>';
     postProcess(sec.readme);

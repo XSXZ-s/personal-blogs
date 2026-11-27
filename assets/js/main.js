@@ -134,6 +134,47 @@ function wireUI() {
   });
 
   scrim.addEventListener('click', closeDrawer);
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.pc-mail');
+    if (!btn) return;
+    const email = btn.dataset.email || '';
+    if (!(await copyText(email))) return;
+
+    const tip = btn.querySelector('.pc-mail-tip');
+    const text = tip ? tip.textContent : '';
+    if (tip) tip.textContent = '已复制到剪贴板';
+    btn.classList.add('done');
+    setTimeout(() => {
+      if (tip) tip.textContent = text;
+      btn.classList.remove('done');
+    }, 1400);
+  });
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (err) {
+    /* 回退到 execCommand */
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (err) {
+    ok = false;
+  }
+  ta.remove();
+  return ok;
 }
 
 /* ============================================================

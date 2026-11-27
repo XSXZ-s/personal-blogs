@@ -187,6 +187,7 @@
 .pc-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-top: 14px;
 }
@@ -218,6 +219,42 @@
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* 邮箱悬停提示 + 复制按钮 */
+.pc-mail {
+  position: relative;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+.pc-mail.done {
+  color: #7ee0a8;
+  border-color: rgba(126, 224, 168, 0.55);
+  background: rgba(126, 224, 168, 0.14);
+}
+.pc-mail-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: -6px;
+  padding: 5px 9px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #f4f6f8;
+  background: rgba(10, 11, 14, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(3px);
+  transition: opacity 0.16s, transform 0.16s;
+}
+.pc-mail:hover .pc-mail-tip,
+.pc-mail:focus-visible .pc-mail-tip {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ---------- Buttons ---------- */

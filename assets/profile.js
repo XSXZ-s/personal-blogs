@@ -6,7 +6,7 @@ window.PROFILE = {
   handle: '@XSXZ-s',
   cover: 'assets/mountain.jpg',
   avatar: 'assets/avatar.jpg',
-  bio: '主要记录平时学习和折腾技术时留下的笔记。',
+  bio: '记录平时学习和折腾技术时留下的笔记。',
   links: [
     { label: 'GitHub', url: 'https://github.com/XSXZ-s', icon: 'github' },
     { label: 'Email', url: 'mailto:3280909347@qq.com', icon: 'mail' }
