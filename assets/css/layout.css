@@ -46,8 +46,8 @@
 }
 .nav a {
   position: relative;
-  padding: 7px 12px;
-  font-size: 13px;
+  padding: 7px 13px;
+  font-size: 14.5px;
   color: var(--text-2);
   text-decoration: none;
   border-radius: 7px;
@@ -66,7 +66,7 @@
   background: var(--accent);
 }
 .brand-text strong {
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.14em;
   font-family: var(--mono);
@@ -74,7 +74,7 @@
 }
 .brand-text em {
   font-style: normal;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
@@ -112,7 +112,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-family: var(--sans);
   outline: none;
   transition: border-color 0.22s;
@@ -130,7 +130,7 @@
   align-items: center;
   gap: 14px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--muted);
   letter-spacing: 0.05em;
   white-space: nowrap;
@@ -182,7 +182,7 @@ body.home-mode .section-head { margin-top: 56px; }
   margin: 0 0 12px;
   padding-left: 12px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-2);
@@ -197,7 +197,7 @@ body.home-mode .section-head { margin-top: 56px; }
   display: block;
   margin-left: -1px;
   padding: 6px 12px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.55;
   color: var(--text-2);
   text-decoration: none;
@@ -205,7 +205,7 @@ body.home-mode .section-head { margin-top: 56px; }
   transition: color 0.16s, border-color 0.16s;
 }
 .toc-list a:hover { color: var(--text); }
-.toc-list a.h3 { padding-left: 24px; font-size: 12.5px; }
+.toc-list a.h3 { padding-left: 24px; font-size: 13.5px; }
 .toc-list a.active { color: var(--accent); border-left-color: var(--accent); }
 
 .toc-list.meta-list {
@@ -216,9 +216,7 @@ body.home-mode .section-head { margin-top: 56px; }
 
 @media (min-width: 880px) {
   .shell.has-toc {
-    grid-template-columns: 196px minmax(0, 1fr) 216px;
-    max-width: 1440px;
-    margin: 0 auto;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr) 216px;
     padding-right: 32px;
   }
   .shell.has-toc .view { padding-right: 24px; }
@@ -270,7 +268,7 @@ body.home-mode .section-head { margin-top: 56px; }
 
 .eyebrow {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.24em;
   color: var(--muted);
   text-transform: uppercase;
@@ -280,7 +278,7 @@ body.home-mode .section-head { margin-top: 56px; }
   border: none;
   background: none;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-family: var(--mono);
   cursor: pointer;
   padding: 2px 2px;
@@ -310,12 +308,12 @@ body.home-mode .section-head { margin-top: 56px; }
   align-items: center;
   gap: 7px;
   width: 100%;
-  padding: 5px 8px;
+  padding: 6px 9px;
   border: none;
   border-radius: 6px;
   background: none;
   color: var(--text-2);
-  font-size: 12.5px;
+  font-size: 14px;
   font-family: var(--sans);
   text-align: left;
   cursor: pointer;
@@ -327,8 +325,8 @@ body.home-mode .section-head { margin-top: 56px; }
 
 .tree-row .caret {
   flex-shrink: 0;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   fill: none;
   stroke: var(--muted);
   stroke-width: 2;
@@ -340,8 +338,8 @@ body.home-mode .section-head { margin-top: 56px; }
 
 .tree-row .ico {
   flex-shrink: 0;
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
@@ -359,7 +357,7 @@ body.home-mode .section-head { margin-top: 56px; }
 
 .tree-row .count {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   color: var(--muted);
   opacity: 0.8;
 }
@@ -405,7 +403,7 @@ body.home-mode .section-head { margin-top: 56px; }
   border-top: 1px solid var(--line);
   margin-top: 10px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 

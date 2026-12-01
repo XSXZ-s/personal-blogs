@@ -135,7 +135,16 @@ html.light .notice { background: rgba(255, 255, 255, 0.72); border-color: rgba(0
 html.light .notice h2 { color: #1b1c1f; }
 html.light .notice p { color: #565b62; }
 html.light .notice pre { background: #14161a; }
-html.light .scrim { background: rgba(246, 245, 242, 0.5); }
+html.light .scrim { background: rgba(246, 245, 242, 0.42); }
+
+/* 移动端抽屉：亮色下用浅底，否则深底配深字看不见 */
+@media (max-width: 900px) {
+  html.light .sidebar {
+    background: #f7f6f3;
+    border-right-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 12px 0 40px -20px rgba(20, 25, 35, 0.35);
+  }
+}
 
 /* 亮色下的色彩点缀 */
 html.light .topbar { border-bottom-color: rgba(209, 77, 118, 0.16); }
@@ -267,7 +276,7 @@ html.light .toc-list a.active { color: #a8305a; border-left-color: #a8305a; }
   margin: 18px 0 6px;
   padding: 0 8px;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
