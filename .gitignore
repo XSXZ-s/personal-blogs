@@ -1,0 +1,9 @@
+# Trae 工具生成的缓存与分享打包目录
+.screenshots/
+.trae-html-share-packages/
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
